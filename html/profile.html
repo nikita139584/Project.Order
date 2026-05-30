@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация</title>
+  <script type="module" src="../js/entities/MenuGenerator.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background: #1a1a1a;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    #orderForm {
+      width: 320px;
+      padding: 25px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      background: #2b2b2b;
+      border-radius: 20px;
+
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    }
+
+    #orderForm h2 {
+      margin: 0 0 10px 0;
+      text-align: center;
+    }
+
+    #orderForm input[type="text"],
+    #orderForm input[type="tel"],
+    #orderForm select {
+      padding: 12px;
+
+      border: none;
+      border-radius: 10px;
+
+      background: #1f1f1f;
+      color: white;
+      font-size: 16px;
+    }
+
+    #orderForm select {
+      cursor: pointer;
+    }
+
+    #orderForm p {
+      margin: 5px 0;
+    }
+
+    #orderForm label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #orderForm input[type="radio"],
+    #orderForm input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    #orderForm button {
+      padding: 12px;
+
+      border: none;
+      border-radius: 10px;
+
+      background: orange;
+      color: black;
+
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+
+      transition: 0.3s;
+    }
+
+    #orderForm button:hover {
+      background: #ffb733;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+
+<body>
+
+<form id="orderForm">
+
+  <h2>Оформление заказа</h2>
+
+  <!-- текстовые поля -->
+  <input type="text" id="name" placeholder="Ваше имя" required>
+
+  <input type="tel" id="phone" placeholder="Телефон" required>
+
+  <!-- radio buttons -->
+  <p>Способ доставки:</p>
+
+  <label>
+    <input type="radio" name="delivery" value="Курьер" required>
+    Курьер
+  </label>
+
+  <label>
+    <input type="radio" name="delivery" value="Самовывоз">
+    Самовывоз
+  </label>
+
+  <!-- select -->
+  <select id="payment" required>
+    <option value="">Выберите оплату</option>
+    <option value="Карта">Карта</option>
+    <option value="Наличные">Наличные</option>
+  </select>
+
+  <!-- checkbox -->
+  <label>
+    <input type="checkbox" id="agree" required>
+    Согласен с условиями
+  </label>
+
+  <button type="submit">
+    Оформить заказ
+  </button>
+
+</form>
+
+<script>
+
+  const form = document.getElementById("orderForm");
+
+  form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const payment = document.getElementById("payment").value;
+    const agree = document.getElementById("agree").checked;
+
+    const delivery = document.querySelector(
+      'input[name="delivery"]:checked'
+    )?.value;
+
+    // простая валидация
+    if(name.length < 2) {
+      alert("Введите имя");
+      return;
+    }
+
+    if(phone.length < 10) {
+      alert("Введите корректный телефон");
+      return;
+    }
+
+    if(!delivery) {
+      alert("Выберите доставку");
+      return;
+    }
+
+    if(!payment) {
+      alert("Выберите оплату");
+      return;
+    }
+
+    if(!agree) {
+      alert("Подтвердите согласие");
+      return;
+    }
+
+    // отправка данных
+    const orderData = {
+      name,
+      phone,
+      delivery,
+      payment
+    };
+
+    console.log(orderData);
+
+    alert("Заказ оформлен!");
+
+    form.reset();
+
+  });
+
+</script>
+
+
+
+</body>
+</html>
